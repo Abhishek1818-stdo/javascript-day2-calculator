@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+</head>
+
+<body>
+
+    <h1>Simple Calculator</h1>
+
+    <label>Enter First Number:</label>
+    <input type="number" id="num1">
+
+    <br><br>
+
+    <label>Enter Second Number:</label>
+    <input type="number" id="num2">
+
+    <br><br>
+
+    <button onclick="add()">Addition (+)</button>
+    <button onclick="subtract()">Subtraction (-)</button>
+    <button onclick="multiply()">Multiplication (*)</button>
+    <button onclick="divide()">Division (/)</button>
+
+    <h2 id="result">Result will appear here</h2>
+
+    <script>
+
+        // Get input values
+        function getNumbers() {
+            let a = parseFloat(document.getElementById("num1").value);
+            let b = parseFloat(document.getElementById("num2").value);
+
+            if (document.getElementById("num1").value.trim() === "" ||
+                document.getElementById("num2").value.trim() === "" ||
+                !Number.isFinite(a) || !Number.isFinite(b)) {
+
+                document.getElementById("result").innerHTML =
+                    "Please enter two valid numbers.";
+
+                return null;
+            }
+
+            return [a, b];
+        }
+
+        // Addition
+        function add() {
+            let numbers = getNumbers();
+
+            if (numbers === null) return;
+
+            let [a, b] = numbers;
+            let sum = a + b;
+
+            document.getElementById("result").innerHTML =
+                "Result: " + sum;
+        }
+
+        // Subtraction
+        function subtract() {
+            let numbers = getNumbers();
+
+            if (numbers === null) return;
+
+            let [a, b] = numbers;
+            let difference = a - b;
+
+            document.getElementById("result").innerHTML =
+                "Result: " + difference;
+        }
+
+        // Multiplication
+        function multiply() {
+            let numbers = getNumbers();
+
+            if (numbers === null) return;
+
+            let [a, b] = numbers;
+            let product = a * b;
+
+            document.getElementById("result").innerHTML =
+                "Result: " + product;
+        }
+
+        // Division
+        function divide() {
+            let numbers = getNumbers();
+
+            if (numbers === null) return;
+
+            let [a, b] = numbers;
+
+            if (b === 0) {
+                document.getElementById("result").innerHTML =
+                    "Cannot divide by zero";
+                return;
+            }
+
+            let quotient = a / b;
+
+            document.getElementById("result").innerHTML =
+                "Result: " + quotient;
+        }
+
+    </script>
+
+</body>
+</html>
